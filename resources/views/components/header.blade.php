@@ -10,17 +10,14 @@
       <x-nav-link url="/login" :active="request()->is('login')">Login</x-nav-link>
       <x-nav-link url="/register" :active="request()->is('register')">Register</x-nav-link>
       <x-nav-link url="/dashboard" :active="request()->is('dashboard')" icon="gauge">Dashboard</x-nav-link>
-      <a href="{{ url('/jobs/create') }}"
-        class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded hover:shadow-md transition duration-300">
-        <i class="fa fa-edit"></i> Create Job
-      </a>
+      <x-button-link url="/jobs/create" icon="edit">Create Job</x-button-link>
     </nav>
     <button id="hamburger" class="text-white md:hidden flex items-center">
       <i class="fa fa-bars text-2xl"></i>
     </button>
   </div>
   <!-- Mobile Menu -->
-  <nav id="mobile-menu" class="hidden md:hidden bg-blue-900 text-white mt-5 pb-4 space-y-2">
+  <nav id="mobile-menu" class=" md:hidden bg-blue-900 text-white mt-5 pb-4 space-y-2">
     <a href="{{ url('/jobs') }}" class="block px-4 py-2 hover:bg-blue-700">All Jobs</a>
     <a href="{{ url('/jobs/saved') }}" class="block px-4 py-2 hover:bg-blue-700">Saved Jobs</a>
     <a href="{{ url('/login') }}" class="block px-4 py-2 hover:bg-blue-700">Login</a>

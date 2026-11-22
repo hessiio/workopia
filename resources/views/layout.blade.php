@@ -8,6 +8,7 @@
       integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
       crossorigin="anonymous" referrerpolicy="no-referrer" />
     @vite('resources/css/app.css')
+    <script src="{{ asset('js/script.js') }}" defer></script>
     <title>{{ $title ?? 'Workopia | Find and list jobs' }}</title>
   </head>
 

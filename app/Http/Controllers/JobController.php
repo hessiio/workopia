@@ -4,22 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Models\Job;
 
 class JobController extends Controller
 {
     /**
      * Display a listing of the job.
      */
-    public function index()
+    public function index(): View
     {
-        $jobs = [
-            'Web Developer',
-            'Database Admin',
-            'Software Engineer',
-            'Systems Analyst'
-        ];
 
-        return view('jobs.index', compact('jobs'));
+        $jobs = Job::all();
+        return view('jobs.index')->with('jobs', $jobs);
     }
 
     /**
@@ -41,9 +37,9 @@ class JobController extends Controller
     /**
      * Display the specified job.
      */
-    public function show(string $id): View
+    public function show(Job $job): View
     {
-        return view('jobs.show', ['id' => $id]);
+        return view('jobs.show')->with('job', $job);
     }
 
     /**

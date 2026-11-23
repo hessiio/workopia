@@ -57,6 +57,16 @@ class JobController extends Controller
         // Hardcoded user id
         $validatedData['user_id'] = 1;
 
+        // Check if a file was uploaded
+        if ($request->hasFile('company_logo')) {
+
+            // Store the file and get the path
+            $path = $request->file('company_logo')->store('logos', 'public');
+
+            // Add the patht to the validated data array
+            $validatedData['company_logo'] = $path;
+        }
+
         Job::create($validatedData);
 
         return redirect(route('jobs.index'))->with('success', 'Job listing created successfully!');

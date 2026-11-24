@@ -139,8 +139,16 @@ class JobController extends Controller
     /**
      * Remove the specified job from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Job $job): RedirectREsponse
     {
-        //
+        // If there is a company logo, delete it from storage
+        if ($job->company_logo) {
+            Storage::disk('public')->delete($job->company_logo);
+        }
+
+        // Delete the job
+        $job->delete();
+
+        return redirect(route('jobs.index'))->with('success', 'Job listing deleted successfully!');
     }
 }

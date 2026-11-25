@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Job extends Model
 {
@@ -42,5 +43,11 @@ class Job extends Model
     public function bookmarkByUser(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'job_user_bookmarks')->withTimestamps();
+    }
+
+    // Relation to applicants
+    public function applicants(): HasMany
+    {
+        return $this->hasMany(Applicant::class);
     }
 }

@@ -83,4 +83,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->belongsToMany(Job::class, 'job_user_bookmarks')->withTimestamps();
     }
+
+    // Relation to applicants
+    public function applicants(): HasMany
+    {
+        return $this->hasMany(Applicant::class);
+    }
 }

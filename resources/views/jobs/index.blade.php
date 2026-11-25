@@ -10,4 +10,6 @@
     @endforelse
     </ul>
   </div>
+
+  {{ $jobs->links() }}
 </x-layout>

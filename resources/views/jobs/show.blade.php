@@ -107,11 +107,22 @@
           <i class="fas fa-info-circle mr-3"></i> You must be logged in to bookmark this job.
         </p>
       @else
-        <form action="{{ route('bookmarks.store', $job->id) }}" method="POST" class="mt-10">
-          <button
-            class="text-white py-2 px-4 bg-blue-500 hover:bg-blue-600 w-full rounded-full flex items-center justify-center">
-            <i class="fas fa-bookmark mr-3"></i> Bookmark Listing
-          </button>
+        <form
+          action="{{ auth()->user()->bookmarkedJobs()->where('job_id', $job->id)->exists() ? route('bookmarks.destroy', $job->id) : route('bookmarks.store', $job->id) }}"
+          method="POST" class="mt-10">
+          @csrf
+          @if (auth()->user()->bookmarkedJobs()->where('job_id', $job->id)->exists())
+            @method('DELETE')
+            <button
+              class="text-white py-2 px-4 bg-red-500 hover:bg-red-600 w-full rounded-full flex items-center justify-center">
+              <i class="fas fa-bookmark mr-3"></i> Remove Bookmark
+            </button>
+          @else
+            <button
+              class="text-white py-2 px-4 bg-blue-500 hover:bg-blue-600 w-full rounded-full flex items-center justify-center">
+              <i class="fas fa-bookmark mr-3"></i> Bookmark Listing
+            </button>
+          @endif
         </form>
       @endguest
     </aside>

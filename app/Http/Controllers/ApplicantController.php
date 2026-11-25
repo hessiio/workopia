@@ -16,6 +16,12 @@ class ApplicantController extends Controller
      */
     public function store(Request $request, Job $job): RedirectResponse
     {
+        // Check if the user has already applied
+        $existingApplicant = Applicant::where('job_id', $job->id)->where('user_id', Auth::id())->exists();
+        if ($existingApplicant) {
+            return redirect()->back()->with('error', 'You have already applied to this job');
+        }
+
         // Validate the incoming data
         $validatedData = $request->validate([
             'full_name' => 'required|string|max:255',

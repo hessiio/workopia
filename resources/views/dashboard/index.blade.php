@@ -45,7 +45,7 @@
         </div>
 
         {{-- Applicants --}}
-        <div class="mt-4">
+        <div class="mt-4 mb-5 p-3 bg-gray-100">
           <h4 class="text-lg font-semibold mb-2">Applicants</h4>
           @forelse($job->applicants as $applicant)
             <div class="py-2">
@@ -61,12 +61,21 @@
               <p class="text-gray-800">
                 <strong>Message: </strong> {{ $applicant->message }}
               </p>
-              <p class="text-gray-800 my-4">
-                <a href="{{ asset('storage/' . $applicant->resume_path) }}" class="text-blue-500 hover:underline"
-                  download>
+              <p class="text-gray-800 mt-2">
+                <a href="{{ asset('storage/' . $applicant->resume_path) }}"
+                  class="text-blue-500 hover:underline text-sm" download>
                   <i class="fas fa-download"></i> Downoad Resume
                 </a>
               </p>
+
+              <form action="{{ route('applicant.destroy', $applicant->id) }}" method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this applicant?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="text-red-500 hover:text-red-600 text-sm cursor-pointer">
+                  <i class="fas fa-trash"></i>
+                  Delete Applicant</button>
+              </form>
             </div>
           @empty
             <p class="text-gray-700">No applicants for this job</p>

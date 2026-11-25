@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Job;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\view\View;
@@ -10,7 +12,7 @@ use Illuminate\view\View;
 class BookmarkController extends Controller
 {
     /**
-     * @desk Get all user bookmarks
+     * @desc Get all user bookmarks
      * @route GET /bookmarks
      */
     public function index(): View
@@ -18,8 +20,29 @@ class BookmarkController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        $bookmarks = $user->bookmarkedJobs()->paginate(9);
+        // Get user bookmarks
+        $bookmarks = $user->bookmarkedJobs()->orderBy('job_user_bookmarks', 'desc')->paginate(9);
 
         return view('jobs.bookmarked')->with('bookmarks', $bookmarks);
+    }
+
+    /**
+     * @desc Store a bookmark
+     * @route POST /bookmarks/{job}
+     */
+    public function store(Job $job): RedirectResponse
+    {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        // Check if the job is already bookmarked
+        if ($user->bookmarkedJobs()->where('job_id', $job->id)->exists()) {
+            return back()->with('error', 'Job is already bookmarked.');
+        }
+
+        // Bookmark the job
+        $user->bookmarkedJobs()->attach($job->id);
+
+        return back()->with('success', 'Job bookmarked successfully.');
     }
 }

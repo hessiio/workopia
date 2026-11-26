@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Models\Job;
+use Illuminate\Support\Facades\Auth;
 
 class JobController extends Controller
 {
@@ -57,8 +58,8 @@ class JobController extends Controller
             'company_website' => 'nullable|url'
         ]);
 
-        // Hardcoded user id
-        $validatedData['user_id'] = 1;
+        // Authenticated user id
+        $validatedData['user_id'] = Auth::id();
 
         // Check if a file was uploaded
         if ($request->hasFile('company_logo')) {

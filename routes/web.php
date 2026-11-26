@@ -21,8 +21,9 @@ use App\Http\Controllers\RegisterController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/jobs/search', [JobController::class, 'search'])->name('jobs.search');
-Route::resource('jobs', JobController::class)->middleware('auth')->only(['create', 'edit', 'destroy']);
-Route::resource('jobs', JobController::class)->except(['create', 'edit', 'destroy']);
+
+Route::resource('jobs', JobController::class)->except(['index', 'show'])->middleware('auth');
+Route::resource('jobs', JobController::class)->only(['index', 'show']);
 
 Route::middleware('guest')->group(function () {
   Route::get('/register', [RegisterController::class, 'register'])->name('register');

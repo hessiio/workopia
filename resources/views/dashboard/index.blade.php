@@ -6,7 +6,7 @@
       @if ($user->avatar)
         <div class="mt-2 flex justify-center">
           <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}"
-            class="w-32 h32 rounded-full object-cover">
+            class="w-32 h-32 rounded-full object-cover">
         </div>
       @endif
 

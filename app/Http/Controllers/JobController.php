@@ -67,7 +67,7 @@ class JobController extends Controller
             // Store the file and get the path
             $path = $request->file('company_logo')->store('logos', 'public');
 
-            // Add the patht to the validated data array
+            // Add the path to the validated data array
             $validatedData['company_logo'] = $path;
         }
 
@@ -136,7 +136,7 @@ class JobController extends Controller
             // Store the file and get the path
             $path = $request->file('company_logo')->store('logos', 'public');
 
-            // Add the patht to the validated data array
+            // Add the path to the validated data array
             $validatedData['company_logo'] = $path;
         }
 
@@ -148,7 +148,7 @@ class JobController extends Controller
     /**
      * Remove the specified job from storage.
      */
-    public function destroy(Job $job): RedirectREsponse
+    public function destroy(Job $job): RedirectResponse
     {
         // Check if user is authorized
         $this->authorize('delete', $job);
